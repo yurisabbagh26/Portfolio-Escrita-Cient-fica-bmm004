@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio Escrita Científica</title>
+  <style>
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* DARK THEME (Obsidian-inspired) */
+    [data-theme="dark"] {
+      --bg: #111318;
+      --bg-elevated: #181b22;
+      --bg-card: #1d212b;
+      --bg-hover: #252a37;
+      --bg-code: #14171f;
+      --border: #2b3140;
+      --border-strong: #3c4459;
+      --text: #e9edf5;
+      --text-muted: #9aa4b8;
+      --text-subtle: #6e788d;
+      --accent: #7c9cff;
+      --accent-soft: rgba(124, 156, 255, 0.14);
+      --accent-border: rgba(124, 156, 255, 0.35);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+      --c-blue: #60a5fa;
+      --c-blue-bg: rgba(96, 165, 250, 0.13);
+      --c-purple: #c084fc;
+      --c-purple-bg: rgba(192, 132, 252, 0.13);
+      --c-green: #4ade80;
+      --c-green-bg: rgba(74, 222, 128, 0.13);
+      --c-orange: #fb923c;
+      --c-orange-bg: rgba(251, 146, 60, 0.13);
+      --c-yellow: #facc15;
+      --c-yellow-bg: rgba(250, 204, 21, 0.13);
+      --c-red: #f87171;
+      --c-red-bg: rgba(248, 113, 113, 0.13);
+      --c-gray: #cbd5e1;
+      --c-gray-bg: rgba(203, 213, 225, 0.13);
+    }
+
+    /* LIGHT THEME (High-contrast projector friendly) */
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #eef2f8;
+      --bg-code: #f1f4f9;
+      --border: #d9e0ec;
+      --border-strong: #b8c4d9;
+      --text: #141923;
+      --text-muted: #4b5568;
+      --text-subtle: #6b768c;
+      --accent: #2557d6;
+      --accent-soft: rgba(37, 87, 214, 0.1);
+      --accent-border: rgba(37, 87, 214, 0.3);
+      --shadow: 0 8px 24px rgba(18, 28, 45, 0.08);
+
+      --c-blue: #1d4ed8;
+      --c-blue-bg: rgba(29, 78, 216, 0.1);
+      --c-purple: #7e22ce;
+      --c-purple-bg: rgba(126, 34, 206, 0.1);
+      --c-green: #15803d;
+      --c-green-bg: rgba(21, 128, 61, 0.1);
+      --c-orange: #c2410c;
+      --c-orange-bg: rgba(194, 65, 12, 0.1);
+      --c-yellow: #a16207;
+      --c-yellow-bg: rgba(161, 98, 7, 0.12);
+      --c-red: #b91c1c;
+      --c-red-bg: rgba(185, 28, 28, 0.1);
+      --c-gray: #475569;
+      --c-gray-bg: rgba(71, 85, 105, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* PROGRESS BAR */
+    .progress-track {
+      height: 3px;
+      background: var(--border);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 260ms ease;
+    }
+
+    /* DECK NAV PILLS */
+    .deck-nav {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .nav-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+
+    /* MAIN STAGE */
+    .stage {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.8rem 1.4rem 3rem;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeSlide 220ms ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      margin-bottom: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .slide-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .slide-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .slide-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 82ch;
+    }
+
+    /* GRIDS & CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card-muted {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* MINDMAP CONTAINER */
+    .mindmap-card {
+      margin-top: 1.05rem;
+    }
+
+    .mindmap-frame {
+      margin-top: 0.75rem;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      padding: 0.65rem;
+      overflow: hidden;
+    }
+
+    .mindmap-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      cursor: zoom-in;
+    }
+
+    .mindmap-caption {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      text-align: right;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    /* TAGS */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .tag-blue { background: var(--c-blue-bg); color: var(--c-blue); }
+    .tag-purple { background: var(--c-purple-bg); color: var(--c-purple); }
+    .tag-green { background: var(--c-green-bg); color: var(--c-green); }
+    .tag-orange { background: var(--c-orange-bg); color: var(--c-orange); }
+    .tag-yellow { background: var(--c-yellow-bg); color: var(--c-yellow); }
+    .tag-red { background: var(--c-red-bg); color: var(--c-red); }
+    .tag-gray { background: var(--c-gray-bg); color: var(--c-gray); }
+
+    /* SUB-TABS */
+    .subtabs {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.28rem;
+      border-radius: var(--radius-sm);
+      gap: 0.28rem;
+      margin-bottom: 1.05rem;
+      flex-wrap: wrap;
+    }
+
+    .subtab {
+      padding: 0.42rem 0.9rem;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .subtab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .subpanel { display: none; }
+    .subpanel.active { display: block; animation: fadeSlide 180ms ease-out; }
+
+    /* PHRASES (selectable text, no copy button) */
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .phrase {
+      width: 100%;
+      padding: 0.55rem 0.82rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.48;
+      user-select: text;
+    }
+
+    /* KEYWORD CHIPS (selectable text) */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.55rem 0 0.95rem;
+    }
+
+    .chip {
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.81rem;
+      font-family: inherit;
+      user-select: text;
+    }
+
+    /* COLOR LEGEND */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .legend-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    /* ACCORDIONS (DETAILS) */
+    details.acc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    details.acc[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.acc summary {
+      list-style: none;
+      padding: 0.88rem 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      user-select: none;
+    }
+
+    details.acc summary::-webkit-details-marker { display: none; }
+
+    details.acc summary::after {
+      content: "▾";
+      color: var(--text-muted);
+      transition: transform var(--transition);
+      font-size: 0.95rem;
+    }
+
+    details.acc[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      padding: 0.85rem 1.1rem 1.05rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* CHECKBOX ITEMS */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .check-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.done {
+      opacity: 0.62;
+    }
+
+    .check-row.done .check-text {
+      text-decoration: line-through;
+    }
+
+    .check-text {
+      font-size: 0.9rem;
+    }
+
+    /* PATTERN GRID */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+
+    .pattern-item {
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+    }
+
+    .pattern-item strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .pattern-item span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* MOVE BORDER ACCENTS */
+    .border-blue { border-left: 4px solid var(--c-blue) !important; }
+    .border-purple { border-left: 4px solid var(--c-purple) !important; }
+    .border-green { border-left: 4px solid var(--c-green) !important; }
+    .border-orange { border-left: 4px solid var(--c-orange) !important; }
+    .border-yellow { border-left: 4px solid var(--c-yellow) !important; }
+    .border-red { border-left: 4px solid var(--c-red) !important; }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .pattern-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">EC</div>
+      <div>
+        <div class="brand-title">Portfólio Escrita Científica</div>
+        <div class="brand-sub">Material baseado nas anotações e atividades feitas ao longo da disciplina BMM004 - Escrita Científica (2026/2)</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn" id="themeToggle" title="Alternar tema claro/escuro">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Claro</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- SECTION NAVIGATION -->
+  <nav class="deck-nav" id="deckNav" aria-label="Seções do Portfólio"></nav>
+
+  <!-- MAIN STAGE -->
+  <main class="stage">
+
+    <!-- 0. THM E HIPÓTESE CENTRAL -->
+    <section class="slide active" data-num="0" data-title="THM e Hipótese central">
+      <div class="slide-header">
+        <h1 class="slide-title">THM e Hipótese Central</h1>
+        <p class="slide-desc">
+          Antes de começar a redigir qualquer seção, definir claramente a <strong>Take-Home Message (THM)</strong> e a <strong>hipótese central</strong> do trabalho é essencial para manter a coesão entre experimentos, figuras e narrativa — garantindo que todos os resultados e argumentos converjam para a mesma história.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card border-blue">
+          <div class="card-title">🎯 O que é a Take-Home Message (THM)?</div>
+          <p class="card-muted">
+            É a <strong>mensagem principal, direta e memorável</strong> que o leitor deve levar consigo após terminar o artigo. Em geral expressa em uma única frase clara, a THM sintetiza a principal descoberta ou contribuição do estudo e funciona como o "fio condutor" que orienta o que entra (e o que fica de fora) no manuscrito.
+          </p>
+        </div>
+
+        <div class="card border-green">
+          <div class="card-title">🧭 Por que alinhar THM e Hipótese Central?</div>
+          <p class="card-muted">
+            Enquanto a <strong>hipótese central</strong> explicita o mecanismo ou relação que o estudo se propõe a testar, a <strong>THM</strong> traduz o que os dados efetivamente demonstram. Estruturar ambas em um mapa mental antes da escrita evita seções desconexas, organiza a ordem lógica das figuras e facilita a construção do Abstract, da Introdução e da Discussão.
+          </p>
+        </div>
+      </div>
+
+      <div class="card mindmap-card">
+        <div class="card-title">🗺️ Exemplo de aplicação — Mindmap do Projeto</div>
+        <p class="card-muted">
+          Estruturação visual conectando a THM central, a hipótese e os blocos experimentais que sustentam a narrativa do trabalho.
+        </p>
+        <div class="mindmap-frame">
+          <img src="assets/mindmap-projeto-doutorado.png" alt="Mindmap do Projeto — THM e Hipótese Central" id="mindmapImg" />
+        </div>
+        <div class="mindmap-caption">Clique na imagem para ampliar em tela cheia</div>
+      </div>
+    </section>
+
+    <!-- 1. ABSTRACT -->
+    <section class="slide" data-num="1" data-title="Abstract">
+      <div class="slide-header">
+        <h1 class="slide-title">Abstract</h1>
+        <p class="slide-desc">
+          Estrutura condensada em 6 blocos sequenciais para resumir contexto, lacuna, objetivo, abordagem metodológica, principais achados e significância do estudo.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card border-yellow">
+          <div class="card-title">1. Background / Problematization <span class="card-muted" style="font-weight:400;">(1–2 frases)</span></div>
+          <div class="phrase-list">
+            <div class="phrase">"has become a global issue"</div>
+            <div class="phrase">"complex implications for..."</div>
+            <div class="phrase">"[X] poses a growing environmental and public health concern..."</div>
+            <div class="phrase">"Over the past decade, [X] has attracted increasing attention due to..."</div>
+          </div>
+        </div>
+
+        <div class="card border-green">
+          <div class="card-title">2. Research Gap <span class="card-muted" style="font-weight:400;">(1 frase)</span></div>
+          <div class="phrase-list">
+            <div class="phrase">"Despite..."</div>
+            <div class="phrase">"gaps remain in understanding..."</div>
+            <div class="phrase">"However, the mechanisms underlying [X] remain poorly understood."</div>
+            <div class="phrase">"Little is known about how [X] influences [Y] under realistic conditions."</div>
+          </div>
+        </div>
+
+        <div class="card border-blue">
+          <div class="card-title">3. Objective <span class="card-muted" style="font-weight:400;">(1 frase)</span></div>
+          <div class="phrase-list">
+            <div class="phrase">"This study investigated..."</div>
+            <div class="phrase">"This study aims to..."</div>
+            <div class="phrase">"Here, we evaluated the effects of [X] on [Y]..."</div>
+            <div class="phrase">"To address this gap, we examined..."</div>
+          </div>
+        </div>
+
+        <div class="card border-purple">
+          <div class="card-title">4. Methods <span class="card-muted" style="font-weight:400;">(opcional, conforme revista)</span></div>
+          <div class="phrase-list">
+            <div class="phrase">"In this study, [techniques] were implemented to..."</div>
+            <div class="phrase">"Using [assay/method], we characterized [X] across [concentrations/time points]."</div>
+            <div class="phrase">"[Cell model] were exposed to [X] and analyzed by [technique]."</div>
+            <div class="phrase">"Morphological profiling and cytotoxicity assays were combined to assess..."</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">5. Results <span class="card-muted" style="font-weight:400;">(achados principais e contrastes)</span></div>
+          <div class="phrase-list">
+            <div class="phrase">"Results showed..."</div>
+            <div class="phrase">"However..." / "Conversely..."</div>
+            <div class="phrase">"[Assay] data indicated..."</div>
+            <div class="phrase">"Exposure to [X] significantly altered [Y], whereas [Z] remained unchanged."</div>
+            <div class="phrase">"Notably, [condition A] induced more pronounced [effect] than [condition B]."</div>
+          </div>
+        </div>
+
+        <div class="card border-red">
+          <div class="card-title">6. Conclusion / Significance / Highlight <span class="card-muted" style="font-weight:400;">(1 frase)</span></div>
+          <div class="phrase-list">
+            <div class="phrase">"These findings indicate that..." / "These findings highlight..."</div>
+            <div class="phrase">"Overall, our results underscore the importance of considering [X] in [application]."</div>
+            <div class="phrase">"Together, these insights provide a basis for improved risk assessment of [X]."</div>
+            <div class="phrase">"This work demonstrates the potential of [approach] for..."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-label">Código de cores (leitura e marcação de PDFs):</span>
+        <span class="tag tag-yellow">Background</span>
+        <span class="tag tag-green">Research Gap</span>
+        <span class="tag tag-blue">Objective</span>
+        <span class="tag tag-purple">Methods</span>
+        <span class="tag tag-gray">Results</span>
+        <span class="tag tag-red">Conclusion / Highlight</span>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCTION -->
+    <section class="slide" data-num="2" data-title="Introduction">
+      <div class="slide-header">
+        <h1 class="slide-title">Introduction</h1>
+        <p class="slide-desc">
+          Tem como função situar o leitor no tema e justificar por que o estudo é necessário. Seguindo o modelo <strong>CARS (Create a Research Space)</strong>, organiza-se em funil: parte do panorama consolidado na literatura (<em>Move 1</em>), identifica uma lacuna ou limitação específica (<em>Move 2</em>) e apresenta como o trabalho ocupa esse espaço com objetivos e abordagem claros (<em>Move 3</em>).
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card border-blue">
+          <div class="card-title">🔵 Move 1 — Establishing a Territory</div>
+          <p class="card-muted" style="margin-bottom: 0.6rem;">Definições, contexto histórico, relevância e síntese da literatura prévia.</p>
+          <div class="phrase-list">
+            <div class="phrase">"[X] emerged in the late [date]..."</div>
+            <div class="phrase">"[Authors] reported..."</div>
+            <div class="phrase">"Furthermore... / Moreover... / In addition..."</div>
+            <div class="phrase">"The process [of X] involves..."</div>
+            <div class="phrase">"[X] can point toward..."</div>
+            <div class="phrase">"[X] is/are..."</div>
+          </div>
+        </div>
+
+        <div class="card border-purple">
+          <div class="card-title">🟣 Move 2 — Establishing a Niche</div>
+          <p class="card-muted" style="margin-bottom: 0.6rem;">Contraste, limitação metodológica, contradições e lacunas de conhecimento.</p>
+          <div class="phrase-list">
+            <div class="phrase">"Although..."</div>
+            <div class="phrase">"However..."</div>
+            <div class="phrase">"Currently, there are no standardized methods..."</div>
+            <div class="phrase">"It is unclear..."</div>
+          </div>
+        </div>
+
+        <div class="card border-green">
+          <div class="card-title">🟢 Move 3 — Occupying the Niche</div>
+          <p class="card-muted" style="margin-bottom: 0.6rem;">Objetivo, inovação, justificativa experimental e contribuição do trabalho.</p>
+          <div class="phrase-list">
+            <div class="phrase">"This research stands out..."</div>
+            <div class="phrase">"To [do something], we..."</div>
+            <div class="phrase">"Our study aims to..."</div>
+            <div class="phrase">"In this study, [we aim/employed]..."</div>
+            <div class="phrase">"We decided..."</div>
+            <div class="phrase">"In this paper, [we used]..."</div>
+            <div class="phrase">"We also evaluated..."</div>
+            <div class="phrase">"This work contributes..."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-label">Código de cores (Introduction):</span>
+        <span class="tag tag-blue">Move 1 · Território</span>
+        <span class="tag tag-purple">Move 2 · Nicho / Lacuna</span>
+        <span class="tag tag-green">Move 3 · Ocupar o Nicho</span>
+      </div>
+    </section>
+
+    <!-- 3. METHODS -->
+    <section class="slide" data-num="3" data-title="Methods">
+      <div class="slide-header">
+        <div class="slide-header-row">
+          <h1 class="slide-title">Methods</h1>
+          <button class="btn" data-reset-group="m" style="font-size:0.78rem; padding:0.35rem 0.7rem;">Limpar checklist</button>
+        </div>
+        <p class="slide-desc">
+          Modelo modular de metodologia da área + checklist interativo para garantir reprodutibilidade experimental. Marque cada etapa conforme redige.
+        </p>
+      </div>
+
+      <div class="stack">
+        <details class="acc">
+          <summary>3.1. Chemicals and Reagents</summary>
+          <div class="acc-body">
+            <label class="check-row"><input type="checkbox" data-check="m1"><span class="check-text">Informar origem, pureza e fabricante de todos os reagentes e compostos.</span></label>
+            <div class="phrase-list">
+              <div class="phrase">"All chemicals and reagents were of analytical grade and purchased from [Supplier] unless otherwise stated."</div>
+              <div class="phrase">"[Compound/Polymer] (purity ≥ 99%, CAS [number]) was obtained from [Manufacturer, City, Country]."</div>
+              <div class="phrase">"Stock solutions were prepared in [solvent] and stored at [temperature] protected from light until use."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>3.2. Particle Characterization</summary>
+          <div class="acc-body">
+            <label class="check-row"><input type="checkbox" data-check="m2"><span class="check-text">Descrever método de preparo das amostras: dispersão, veículos utilizados, protocolo de diluições e concentrações testadas.</span></label>
+            <div class="phrase-list">
+              <div class="phrase">"Particle suspensions were freshly prepared in [vehicle] and sonicated in an ultrasonic bath for [X] min prior to exposure to minimize aggregation."</div>
+              <div class="phrase">"Surface morphology and chemical composition were characterized by scanning electron microscopy (SEM) and attenuated total reflectance Fourier-transform infrared spectroscopy (ATR-FTIR)."</div>
+              <div class="phrase">"Hydrodynamic diameter and zeta potential were measured by dynamic light scattering (DLS) in both ultrapure water and cell culture medium."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary>3.3. Cell Culture</summary>
+          <div class="acc-body">
+            <label class="check-row"><input type="checkbox" data-check="m3"><span class="check-text">Linhagem celular, meio de cultura, suplementação (% de soro, antibiótico e suplementos) e condições da incubadora (atmosfera umidificada, temperatura e CO₂).</span></label>
+            <div class="phrase-list">
+              <div class="phrase">"These cell lines were sourced from reputable providers and cultured at a consistent temperature of 37°C in a 5% CO2 atmosphere."</div>
+              <div class="phrase">"The studies were conducted using confluent cell monolayers."</div>
+              <div class="phrase">"Plates were incubated at 37°C in a humidified 5% CO2 incubator for 3–5 hours to allow time for cells to become adherent..."</div>
+              <div class="phrase">"Cells were maintained in [medium] supplemented with 10% fetal bovine serum (FBS) and 1% penicillin–streptomycin, and subcultured every [X] days."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>3.4. Experimental Design</summary>
+          <div class="acc-body">
+            <label class="check-row"><input type="checkbox" data-check="m4"><span class="check-text">Base do ensaio: tipo de placa, <em>plate map</em>, densidade de plaqueamento, tempo de estabilização e grupos experimentais (concentrações, tempos de exposição e controles).</span></label>
+            <div class="phrase-list">
+              <div class="phrase">"Upon reaching 60–70% confluency, regular media were substituted with 100 µL of exposure media..."</div>
+              <div class="phrase">"Each compound was tested at eight concentrations on a semi-log scale, with two biological replicates (n = 2 wells) per compound-concentration group."</div>
+              <div class="phrase">"Cells were seeded into 96-well optical-bottom plates at a density of [X] cells/well and allowed to adhere for 24 h prior to treatment."</div>
+              <div class="phrase">"Vehicle controls ([solvent] ≤ 0.1% v/v) and positive controls ([compound]) were included on every plate."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>3.5. Fluorescence Microscopy and Image Acquisition</summary>
+          <div class="acc-body">
+            <label class="check-row"><input type="checkbox" data-check="m5"><span class="check-text">Fluoróforos (concentrações e tempos de incubação), protocolo de fixação e permeabilização (se aplicável), equipamento de microscopia, objetivas, filtros e parâmetros de aquisição.</span></label>
+            <div class="phrase-list">
+              <div class="phrase">"The cells were thoroughly washed with phosphate-buffered saline (PBS 1x) and then replenished with 100 µL of fresh medium."</div>
+              <div class="phrase">"All subsequent test procedures were conducted following the manufacturer's protocol."</div>
+              <div class="phrase">"Images were acquired on an Operetta imaging system (Revvity) using a 40x water objective..."</div>
+              <div class="phrase">"Following fixation with 4% paraformaldehyde for 15 min at room temperature, cells were permeabilized with 0.1% Triton X-100 and stained with [dyes]."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>3.6. Image Processing and Data Extraction</summary>
+          <div class="acc-body">
+            <label class="check-row"><input type="checkbox" data-check="m6"><span class="check-text">Fluxo computacional: software, versão, lógica do pipeline e disponibilidade do código/pipelines.</span></label>
+            <div class="phrase-list">
+              <div class="phrase">"We used CellProfiler bioimage analysis software (version 4.2.4) to process the images using classical algorithms..."</div>
+              <div class="phrase">"The image analysis pipelines we used are available in..."</div>
+              <div class="phrase">"Single-cell morphological features (intensity, texture, area, and shape) were extracted following illumination correction and nuclei/cell segmentation."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>3.7. Statistical Analysis</summary>
+          <div class="acc-body">
+            <label class="check-row"><input type="checkbox" data-check="m7"><span class="check-text">Número de réplicas biológicas e definição de <em>n</em>, testes de normalidade/homogeneidade, teste de comparação de médias, pós-teste, software/versão e limiar de significância.</span></label>
+            <div class="phrase-list">
+              <div class="phrase">"Data analysis was performed using GraphPad Prism version 10..."</div>
+              <div class="phrase">"Data are presented as means ± standard error of the mean (S.E.M)."</div>
+              <div class="phrase">"Statistical significance was assessed using one-way ANOVA tests."</div>
+              <div class="phrase">"A p-value of &lt;0.05 was considered statistically significant unless otherwise indicated."</div>
+              <div class="phrase">"Dunnett's test was used to test significant differences with the respective control if an overall significance was detected."</div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. RESULTS -->
+    <section class="slide" data-num="4" data-title="Results">
+      <div class="slide-header">
+        <h1 class="slide-title">Results</h1>
+        <p class="slide-desc">
+          Banco de termos e estruturas para comunicar direção, magnitude, similaridade e cautela interpretativa ao descrever dados experimentais.
+        </p>
+      </div>
+
+      <div class="subtabs" role="tablist">
+        <button class="subtab active" data-target="res-1">↑ Increase</button>
+        <button class="subtab" data-target="res-2">↓ Reduce</button>
+        <button class="subtab" data-target="res-3">⚡ Emphasise</button>
+        <button class="subtab" data-target="res-4">≈ Similar / Close</button>
+        <button class="subtab" data-target="res-5">🛡️ Hedging</button>
+      </div>
+
+      <div class="subpanel active" id="res-1">
+        <div class="card border-green">
+          <div class="card-title">1. Aumento de tamanho / quantidade (Increase)</div>
+          <div class="chip-wrap" data-chips="most|more|more than|more marked|more pronounced|more abundant|more sensitive|higher|highest|equal to or higher than|greater|larger|increased|increase|elevated|elevation|enhanced|further enhanced|many|up to|broad|wide|wider|multiple|all|overall|outperformed"></div>
+          <div class="phrase-list">
+            <div class="phrase">"...seawater-weathered particles showed much higher oxygen than DI-water-weathered particles."</div>
+            <div class="phrase">"Morphological profiling detects bioactivity for up to 60% of compounds."</div>
+            <div class="phrase">"...HMEC-1 cells exposed to cup MPs showed a significant increase in cell proliferation..."</div>
+            <div class="phrase">"Prolonged exposure led to a progressive elevation in intracellular ROS levels across all tested concentrations."</div>
+            <div class="phrase">"Weathered particles exhibited a broader range of phenotypic perturbations compared to pristine controls."</div>
+            <div class="phrase">"High-content imaging outperformed conventional viability assays in detecting early sublethal stress."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="res-2">
+        <div class="card border-blue">
+          <div class="card-title">2. Redução de tamanho / quantidade (Reduce)</div>
+          <div class="chip-wrap" data-chips="below|less|less pronounced|to a lesser degree|much less|less sensitive|lower|lowest|smaller|decreased|decrease|reduced|reduction|minimal|minor|small|a small number of|only a small|slight|slightly|few|little|negligible|trace amounts|only|least|no|none|absent|not detectable"></div>
+          <div class="phrase-list">
+            <div class="phrase">"...exposure to 100 µg/mL of cup MPs induced a significant but less pronounced decrease in viability..."</div>
+            <div class="phrase">"...the reduction of TNFα secretion for the SGF-treated groups is also negligible."</div>
+            <div class="phrase">"...morphology PODs were 1.8-fold lower than MT, 3.9-fold lower than cell counts, and 7.0-fold lower than LDH..."</div>
+            <div class="phrase">"At concentrations below 5 µg/mL, only a small reduction in metabolic activity was observed."</div>
+            <div class="phrase">"Pristine particles caused minimal membrane disruption, with cytotoxicity remaining below detectable limits."</div>
+            <div class="phrase">"Cell count decreased slightly after 7 days of exposure, whereas no significant loss was detected at 24 h."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="res-3">
+        <div class="card border-orange">
+          <div class="card-title">3. Ênfase de magnitude (Emphasise)</div>
+          <div class="chip-wrap" data-chips="very|much|significantly|significant|strongly|strong|stronger|pronounced|marked|highly|extremely|particularly|noticeable|prominent|distinct|clear|dramatically|rapid|catastrophic|fundamental|far beyond|broadly|widely|X-fold higher/lower"></div>
+          <div class="phrase-list">
+            <div class="phrase">"The SGF treatment strongly increased the oxygen and nitrogen composition..."</div>
+            <div class="phrase">"Cell Painting predictions were highly accurate, particularly for LDH..."</div>
+            <div class="phrase">"...the seawater-weathered particles also showed a very weak indication of this band."</div>
+            <div class="phrase">"UV-aged particles induced a pronounced and concentration-dependent shift in mitochondrial texture."</div>
+            <div class="phrase">"A distinct morphological signature emerged rapidly at the highest concentration tested."</div>
+            <div class="phrase">"Carbonyl index values were markedly higher in naturally weathered samples, showing a 3-fold increase over pristine polymers."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="res-4">
+        <div class="card border-purple">
+          <div class="card-title">4. Similaridade / Concordância (Similar / Close)</div>
+          <div class="chip-wrap" data-chips="almost|similar|similarly|very similar|similar to|a similar trend|comparable|comparable to|consistent|consistent with|remains consistent|in agreement with|aligns with|in line with|resemble|nearly|approximately|around|near|broadly agree|concordance|in a normal range|equal to|no significant difference|did not appear to significantly differ from"></div>
+          <div class="phrase-list">
+            <div class="phrase">"...the comet tail moments (CTM) in HMEC-1 cells were comparable to those observed with UV light exposure..."</div>
+            <div class="phrase">"...the predictive performance was very similar across the different cell representations we tested."</div>
+            <div class="phrase">"...an extremely valuable source of compound mode-of-action information that overlaps with nearly 90% of our tested compounds."</div>
+            <div class="phrase">"Both polymer types followed a similar trend in viability across the lower concentration range."</div>
+            <div class="phrase">"Cell density values remained in a normal range and showed no significant difference relative to vehicle controls."</div>
+            <div class="phrase">"These phenotypic profiles were broadly consistent with the biochemical cytotoxicity readouts."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="res-5">
+        <div class="card border-yellow">
+          <div class="card-title">5. Cautela interpretativa / Hedging (Reluctance to commit)</div>
+          <div class="chip-wrap" data-chips="some|to some degree|sometimes|may|may indicate|may be attributed to|might|might be explained by|could|suggest|suggests|suggesting|indicate|indicating|indicative of|likely|is likely due to|less likely|possibly|potentially|appear|appear to|did not appear to|qualitatively appear to be|tended to|relatively|partially|mainly|often|typically|not obvious|not prominent|not so much|does not sufficiently indicate|it is unclear if"></div>
+          <div class="phrase-list">
+            <div class="phrase">"This may indicate that in aqueous weathering conditions, unstable C–O groups quickly oxidize to C=O..."</div>
+            <div class="phrase">"This decrease in viability for the seawater group ... may be attributed to the deformation of seawater particles..."</div>
+            <div class="phrase">"Some of the prediction errors might be explained by assay interference from the administered compounds."</div>
+            <div class="phrase">"The TNFα secretion of the weathered PS particles did not appear to significantly differ from that of the pristine groups."</div>
+            <div class="phrase">"The observed nuclear area enlargement tended to increase at longer exposure times, suggesting a potential adaptive stress response."</div>
+            <div class="phrase">"It is unclear if these subtle cytoskeletal changes are directly driven by surface oxidation or partially mediated by leached additives."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DISCUSSION -->
+    <section class="slide" data-num="5" data-title="Discussion">
+      <div class="slide-header">
+        <h1 class="slide-title">Discussion</h1>
+        <p class="slide-desc">
+          Estrutura em três fases (<strong>Opening → Development → Closing</strong>) desdobrada em 6 blocos funcionais para interpretar achados, dialogar com a literatura e delimitar conclusões.
+        </p>
+      </div>
+
+      <div class="stack">
+        <details class="acc border-green" open>
+          <summary>🟢 5.1. Opening — Retomar lacuna, objetivo e achados principais</summary>
+          <div class="acc-body">
+            <p class="card-muted">Retomar brevemente a lacuna/contexto e o objetivo original, apresentando em seguida os achados principais e os resultados-chave que os sustentam, <strong>sem repetir todos os valores numéricos dos Resultados</strong>.</p>
+            <div class="phrase-list">
+              <div class="phrase">"Despite numerous studies, a critical gap remains in exploring environmentally and physiologically relevant particles. To address this gap, we designed a study investigating..."</div>
+              <div class="phrase">"Our primary goals were to investigate the physiochemical changes in ... and evaluate cellular responses of..."</div>
+              <div class="phrase">"Overall, we found that morphological profiles from Cell Painting in human hepatocytes detected activity at lower concentrations, and for more compounds, than..."</div>
+              <div class="phrase">"This comprehensive study found no significant changes in cell viability across various cell lines, including ..., upon exposure to the tested materials."</div>
+              <div class="phrase">"Our findings revealed notable variations in the cellular responses of ... to the different particles."</div>
+              <div class="phrase">"These findings demonstrate the potential of morphological profiling as a sensitive, information-rich tool for assessing..."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc border-orange">
+          <summary>🟠 5.2. Development — Literature Support &amp; Confirmation</summary>
+          <div class="acc-body">
+            <p class="card-muted">Conectar os achados a trabalhos anteriores da área, mostrando convergência e reforçando a consistência biológica das respostas celulares observadas.</p>
+            <div class="phrase-list">
+              <div class="phrase">"Our results align with previous findings showing that..."</div>
+              <div class="phrase">"Data from this investigation aligns with these findings, suggesting that ... do not exhibit sensitivity to..."</div>
+              <div class="phrase">"This hypothesis is consistent with previous work showing that..."</div>
+              <div class="phrase">"Previous studies also showed enhanced inflammatory responses of macrophages to microplastic particles."</div>
+              <div class="phrase">"Similar results are seen when ... are exposed to..."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc border-orange">
+          <summary>🟠 5.3. Development — Novelty &amp; Unexpected or Conflicting Results</summary>
+          <div class="acc-body">
+            <p class="card-muted">Destacar contribuições inéditas, reportar achados inesperados e discutir discrepâncias em relação à literatura (tamanho, concentração, polímero ou tempo de exposição).</p>
+            <div class="phrase-list">
+              <div class="phrase">"This study represents the first known investigation into ... cytotoxicity in ... cells."</div>
+              <div class="phrase">"This is the first known study to investigate the effects of..."</div>
+              <div class="phrase">"Unexpectedly, consensus profiles aggregated across all concentrations generally performed as well as, or better than, those filtered by..."</div>
+              <div class="phrase">"Interestingly, only cell lines ... exhibited a toxic response to ..., while ... did not."</div>
+              <div class="phrase">"Although decreased cell viability is generally considered a negative outcome, instances like the increased viability observed with ... are more challenging to interpret."</div>
+              <div class="phrase">"It is noteworthy to discuss that previous studies reported increased cytotoxicity effects associated with ..., it is essential to consider the discrepancies in particle size used."</div>
+              <div class="phrase">"Variations in MP properties, concentrations, sizes, and exposure durations may account for discrepancies in cell viability data for..."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc border-orange">
+          <summary>🟠 5.4. Development — Explaining Results &amp; Proposing Mechanisms</summary>
+          <div class="acc-body">
+            <p class="card-muted">Sugerir <strong>por que</strong> os resultados ocorreram dessa forma, propondo hipóteses mecanísticas e relacionando propriedades físico-químicas (tamanho, carga superficial, oxidação, aditivos) ou vias celulares às assinaturas fenotípicas.</p>
+            <div class="phrase-list">
+              <div class="phrase">"This phenomenon could be attributed to several factors. Firstly, ... Moreover, ..."</div>
+              <div class="phrase">"One likely explanation is that ... Alternatively, ..."</div>
+              <div class="phrase">"We hypothesize that ... might decrease ...—perhaps by shifting metabolism from ... to ..."</div>
+              <div class="phrase">"This is more likely attributed to the chemical properties of the plastic particles rather than their irregular shapes."</div>
+              <div class="phrase">"This observation suggests that weathering processes may exacerbate the ability of micro and nanoplastics to..."</div>
+              <div class="phrase">"Taken together, these findings suggest that ... may perturb ... through..."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc border-blue">
+          <summary>🔵 5.5. Closing — Limitations &amp; Validity of Assumptions</summary>
+          <div class="acc-body">
+            <p class="card-muted">Discutir com transparência limitações experimentais, metodológicas e analíticas (concentração real, polidispersidade, lixiviação de aditivos, escassez de dados anotados, falta de padronização) e os limites de validade das interpretações.</p>
+            <div class="phrase-list">
+              <div class="phrase">"However, with these numerous novelties come several limitations when interpreting the data. Firstly, ... Furthermore, ..."</div>
+              <div class="phrase">"Nevertheless, because the available compound-target annotations are general and not directional, these results suggest testable hypotheses rather than definitive mechanisms."</div>
+              <div class="phrase">"Beyond predictive performance, the different cell representations we tested had relative strengths and limitations in their practical implementation."</div>
+              <div class="phrase">"Currently, the lack of standardized methods for microplastic experiments leads to high variability in outcomes, making comparisons challenging."</div>
+              <div class="phrase">"Given the relative scarcity of well-annotated, targeted training data, comparisons are often made across datasets collected for different cell types, which may impact results and prevent accurate predictions."</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc border-blue">
+          <summary>🔵 5.6. Closing — Implications, Applications &amp; Future Directions</summary>
+          <div class="acc-body">
+            <p class="card-muted">Encerrar destacando o impacto científico e prático para a avaliação de risco toxicológico e modelos <em>in vitro</em>, além de recomendações metodológicas e próximos passos.</p>
+            <div class="phrase-list">
+              <div class="phrase">"The significant alterations observed due to weathering and SGF treatment underscore the necessity of assessing the impact of microplastics on ... using environmentally and physiologically representative microplastics."</div>
+              <div class="phrase">"These findings suggest that our assay prediction benchmark (Figure 4A) could guide the development and evaluation of improved approaches for..."</div>
+              <div class="phrase">"We envision that our analysis could be used to benchmark novel methods for..."</div>
+              <div class="phrase">"We highly recommend that similar quality checks be developed for..."</div>
+              <div class="phrase">"Future work could advance the utility of imaging and omics data in compound toxicity screening."</div>
+              <div class="phrase">"Further analysis is needed to identify the specific additives in each product and to determine how these additives contribute to toxicity..."</div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. REVISÃO DE PARÁGRAFOS -->
+    <section class="slide" data-num="6" data-title="Revisão de Parágrafos">
+      <div class="slide-header">
+        <div class="slide-header-row">
+          <h1 class="slide-title">Revisão de Parágrafos</h1>
+          <button class="btn" data-reset-group="r" style="font-size:0.78rem; padding:0.35rem 0.7rem;">Limpar checklist</button>
+        </div>
+        <p class="slide-desc">
+          Checklist para revisar clareza, coesão, unidade e estrutura lógica de cada parágrafo antes de finalizar uma seção.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">✅ Critérios de revisão</div>
+          <div class="stack" style="gap: 0.55rem;">
+            <label class="check-row"><input type="checkbox" data-check="r1"><span class="check-text"><strong>Length:</strong> está próximo da faixa-alvo de 100–150 palavras?</span></label>
+            <label class="check-row"><input type="checkbox" data-check="r2"><span class="check-text"><strong>Unity:</strong> desenvolve uma única ideia central?</span></label>
+            <label class="check-row"><input type="checkbox" data-check="r3"><span class="check-text"><strong>Transition:</strong> conecta-se de forma fluida ao parágrafo anterior e ao próximo?</span></label>
+            <label class="check-row"><input type="checkbox" data-check="r4"><span class="check-text"><strong>Topic sentence:</strong> a frase-tópico é clara, direta e bem escrita?</span></label>
+            <label class="check-row"><input type="checkbox" data-check="r5"><span class="check-text"><strong>Supporting sentences:</strong> desenvolvem e sustentam adequadamente a frase-tópico?</span></label>
+            <label class="check-row"><input type="checkbox" data-check="r6"><span class="check-text"><strong>Summary / Concluding sentence:</strong> fecha bem o raciocínio refletindo o tema principal?</span></label>
+            <label class="check-row"><input type="checkbox" data-check="r7"><span class="check-text"><strong>Padrão organizacional definido:</strong> a lógica interna do parágrafo está clara?</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📐 Padrões organizacionais de parágrafo</div>
+          <p class="card-muted" style="margin-bottom: 0.65rem;">
+            Referência rápida de estruturas lógicas para organizar frases de suporte dentro de um parágrafo:
+          </p>
+          <div class="pattern-grid">
+            <div class="pattern-item"><strong>Problem–solution</strong><span>Apresenta um problema/lacuna e propõe a solução.</span></div>
+            <div class="pattern-item"><strong>Solution–problem</strong><span>Parte da abordagem adotada e discute limitações/desafios.</span></div>
+            <div class="pattern-item"><strong>Funnel</strong><span>Do contexto mais amplo até o ponto específico.</span></div>
+            <div class="pattern-item"><strong>Chronological order</strong><span>Sequência temporal de eventos ou etapas experimentais.</span></div>
+            <div class="pattern-item"><strong>Least → Most important</strong><span>Crescente em relevância, culminando no ponto central.</span></div>
+            <div class="pattern-item"><strong>Most → Least important</strong><span>Destaca o achado principal logo no início e detalha em seguida.</span></div>
+            <div class="pattern-item"><strong>Announced order</strong><span>Enumera os pontos na frase-tópico e segue a mesma ordem.</span></div>
+            <div class="pattern-item"><strong>Pro–con / Pro / Con</strong><span>Contrapõe vantagens e limitações de um método ou hipótese.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX FOR MINDMAP -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img src="assets/mindmap-projeto-doutorado.png" alt="Mindmap ampliado" />
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const nav = document.getElementById("deckNav");
+      const progressFill = document.getElementById("progressFill");
+      let current = 0;
+
+      // Build top nav pills (0 to 6)
+      slides.forEach((slide, idx) => {
+        const pill = document.createElement("button");
+        pill.className = "nav-pill" + (idx === 0 ? " active" : "");
+        const num = slide.dataset.num ?? idx;
+        pill.innerHTML = `<span class="nav-num">${num}</span><span>${slide.dataset.title}</span>`;
+        pill.addEventListener("click", () => goTo(idx));
+        nav.appendChild(pill);
+      });
+
+      const pills = Array.from(nav.querySelectorAll(".nav-pill"));
+
+      function goTo(index) {
+        if (index < 0 || index >= slides.length) return;
+        slides[current].classList.remove("active");
+        pills[current].classList.remove("active");
+        current = index;
+        slides[current].classList.add("active");
+        pills[current].classList.add("active");
+        pills[current].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateProgress() {
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      }
+
+      // Subtabs
+      document.querySelectorAll(".subtabs").forEach(group => {
+        const buttons = Array.from(group.querySelectorAll(".subtab"));
+        buttons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            buttons.forEach(b => {
+              b.classList.remove("active");
+              const p = document.getElementById(b.dataset.target);
+              if (p) p.classList.remove("active");
+            });
+            btn.classList.add("active");
+            const panel = document.getElementById(btn.dataset.target);
+            if (panel) panel.classList.add("active");
+          });
+        });
+      });
+
+      // Render keyword chips (plain selectable spans)
+      document.querySelectorAll(".chip-wrap").forEach(wrap => {
+        const items = (wrap.dataset.chips || "").split("|").filter(Boolean);
+        items.forEach(word => {
+          const span = document.createElement("span");
+          span.className = "chip";
+          span.textContent = word;
+          wrap.appendChild(span);
+        });
+      });
+
+      // Persistent checkboxes (per group)
+      const STORAGE_CHECKS = "portfolio_ec_checks";
+      const savedChecks = JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}");
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-check]'));
+
+      function syncCheckUI(cb) {
+        const row = cb.closest(".check-row");
+        if (row) row.classList.toggle("done", cb.checked);
+      }
+
+      checkboxes.forEach(cb => {
+        cb.checked = !!savedChecks[cb.dataset.check];
+        syncCheckUI(cb);
+        cb.addEventListener("change", () => {
+          savedChecks[cb.dataset.check] = cb.checked;
+          localStorage.setItem(STORAGE_CHECKS, JSON.stringify(savedChecks));
+          syncCheckUI(cb);
+        });
+      });
+
+      document.querySelectorAll("[data-reset-group]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const prefix = btn.dataset.resetGroup;
+          checkboxes.forEach(cb => {
+            if (cb.dataset.check.startsWith(prefix)) {
+              cb.checked = false;
+              delete savedChecks[cb.dataset.check];
+              syncCheckUI(cb);
+            }
+          });
+          localStorage.setItem(STORAGE_CHECKS, JSON.stringify(savedChecks));
+        });
+      });
+
+      // Theme toggle (default dark)
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const STORAGE_THEME = "portfolio_ec_theme";
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        localStorage.setItem(STORAGE_THEME, theme);
+        if (theme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeLabel.textContent = "Claro";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeLabel.textContent = "Escuro";
+        }
+      }
+
+      applyTheme(localStorage.getItem(STORAGE_THEME) || "dark");
+      themeToggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      // Mindmap lightbox
+      const mindmapImg = document.getElementById("mindmapImg");
+      const lightbox = document.getElementById("lightbox");
+      if (mindmapImg && lightbox) {
+        mindmapImg.addEventListener("click", () => {
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+        });
+        lightbox.addEventListener("click", () => {
+          lightbox.classList.remove("open");
+          lightbox.setAttribute("aria-hidden", "true");
+        });
+      }
+
+      // Keyboard navigation (← / → and Esc for lightbox)
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && lightbox?.classList.contains("open")) {
+          lightbox.classList.remove("open");
+          lightbox.setAttribute("aria-hidden", "true");
+          return;
+        }
+        const isTyping = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+        if (isTyping) return;
+        if (e.key === "ArrowRight") {
+          goTo(current + 1);
+        } else if (e.key === "ArrowLeft") {
+          goTo(current - 1);
+        }
+      });
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
